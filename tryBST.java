@@ -27,5 +27,28 @@ import java.util.*
     }
    // commit
    // balancing BST
-   // middle  method 
+   // middle  method
+   void buildBalanced(int start, int end) {
+    if (start > end ) return ;
+     int mid = (start + end) / 2;
+        insert(mid);
+
+        buildBalanced(start, mid - 1);
+        buildBalanced(mid + 1, end);
+    }
+// validity of Bst checking
+  boolean isBST(Node  node ,int min int  max ) {
+   if (node == null) return true;
+   if (node.key <= min || node.key >= max)
+            return false;
+   return isBST(node.left, min, node.key) &&
+          isBST(node.right, max, node.key);
+    }
+
+    boolean isBST() {
+        return isBST(root, Integer.MIN_VALUE, Integer.MAX_VALUE);
+    }
+   // commit
+
+   
    
