@@ -104,18 +104,57 @@ public class tryBST {
 
     public static void main(String[] args) {
 
-        int n = 15;  // adjust to get >1000ms
+        int n = 15; 
         int max = (int)Math.pow(2, n) - 1;
-        BST.MAX = max;
+        BST.MAX = max
+         int runs = 30;
 
-        int runs = 30;
         long[] insertTimes = new long[runs];
         long[] deleteTimes = new long[runs];
 
         for (int i = 0; i < runs; i++) {
 
             BST tree = new BST();
-           // timing 
+            //  Populate timing
+            long startInsert = System.currentTimeMillis();
+            tree.buildBalanced(1, max);
+            long endInsert = System.currentTimeMillis();
+
+            insertTimes[i] = endInsert - startInsert;
+
+            // Checking BST
+            if (!tree.isBST()) {
+                System.out.println("Error: Not a BST!");
+                return;
+            }
+            // Delete evens timing
+            long startDelete = System.currentTimeMillis();
+            tree.removeEvens();
+            long endDelete = System.currentTimeMillis();
+
+            deleteTimes[i] = endDelete - startDelete;
+        }
+         // CALCULATIONS
+        double avgInsert = average(insertTimes);
+        double stdInsert = stdDev(insertTimes, avgInsert);
+
+        double avgDelete = average(deleteTimes);
+        double stdDelete = stdDev(deleteTimes, avgDelete);
+
+        // OUTPUT TABLE
+        System.out.println("\n===== RESULTS =====");
+        System.out.println("Keys: " + max);
+
+        System.out.println("\nPopulate Tree:");
+        System.out.println("Average Time = " + avgInsert + " ms");
+        System.out.println("Std Deviation = " + stdInsert);
+
+        System.out.println("\nRemove Evens:");
+        System.out.println("Average Time = " + avgDelete + " ms");
+        System.out.println("Std Deviation = " + stdDelete);
+    }
+ // Last commit for binary search 
+         
 
 
    
